@@ -19,7 +19,7 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
           src={getPortfolioImagePath(item.id, item.slug)}
           alt={item.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
+          loading="eager"
         />
         
         {/* Gradient Overlay on Image */}
