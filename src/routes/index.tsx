@@ -10,7 +10,7 @@ import Team from '@/pages/Team';
 import Blog from '@/pages/Blog';
 import BlogDetails from '@/pages/BlogDetails';
 import Contact from '@/pages/Contact';
-import Pricing from '@/pages/Pricing';
+//import Pricing from '@/pages/Pricing';
 import FAQ from '@/pages/FAQ';
 import Careers from '@/pages/Careers';
 import NotFound from '@/pages/NotFound';
@@ -29,7 +29,7 @@ export default function AppRoutes() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetails />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/pricing" element={<Pricing />} />
+     
         <Route path="/faq" element={<FAQ />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="*" element={<NotFound />} />

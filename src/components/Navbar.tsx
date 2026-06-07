@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { navigation } from '@/data/navigation';
-//import logo from '@/assets/images/mc.png';
-import logo from '../assets/images/mc.png';
+
+const logo = '/logoP.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,18 +32,26 @@ export default function Navbar() {
     >
       <div className="container-custom">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
+          {/* Logo with Text */}
           <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white/10">
+            {/* Logo Image */}
+            <div className="flex h-12 w-12 items-center justify-center overflow-hidden">
               <img
                 src={logo}
                 alt="Muglocana Technologies"
                 className="h-full w-full object-contain"
               />
             </div>
-            <span className="text-xl font-bold text-white">
-              Muglocana<span className="text-accent">.</span>
-            </span>
+            
+            {/* Text Section */}
+            <div className="flex flex-col leading-tight">
+              <span className="text-lg font-bold text-white tracking-wide">
+                MUGLOCANA
+              </span>
+              <span className="text-[10px] font-medium text-slate-300 tracking-wide">
+                TECHNOLOGIES LIMITED
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
