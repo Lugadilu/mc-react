@@ -53,15 +53,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Placeholder */}
-      <section className="h-96 bg-slate-200 dark:bg-navy-800">
-        <div className="flex h-full w-full items-center justify-center">
-          <div className="text-center">
-            <MapPin className="mx-auto mb-2 h-10 w-10 text-slate-400" />
-            <span className="text-slate-500">Interactive Map Placeholder</span>
-          </div>
-        </div>
-      </section>
+      
     </div>
   );
 }
