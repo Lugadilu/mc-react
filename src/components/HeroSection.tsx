@@ -2,7 +2,6 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from './Button';
 
-// Define props interface
 interface HeroSectionProps {
   title?: string;
   description?: string;
@@ -10,14 +9,13 @@ interface HeroSectionProps {
   secondaryCta?: { label: string; to: string };
 }
 
-// Default slides (your existing ones)
 const defaultSlides = [
   {
     title: 'Enterprise-Grade Hardware & Systems Solutions for East Africa',
     description: 'From high-performance workstations to computers and networking equipment, get the latest technology at competitive prices',
     primaryCta: { label: 'Discover More', to: '/solutions' },
     secondaryCta: { label: 'Contact Us', to: '/contact' },
-    image: '/codingh.jpg', 
+    image: '/codingh.jpg',
   },
   {
     title: 'Licensed Software & Digital Transformation',
@@ -44,13 +42,12 @@ const stats = [
 
 export default function HeroSection(props: HeroSectionProps) {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [transitioning, setTransitioning] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Always use default slides, but override the first slide with props if provided
   const slides = [...defaultSlides];
   if (props.title) {
-    // Override the first slide with props data
     slides[0] = {
       ...slides[0],
       title: props.title,
@@ -62,12 +59,12 @@ export default function HeroSection(props: HeroSectionProps) {
 
   const goToSlide = useCallback(
     (index: number) => {
-      if (transitioning || index === activeSlide) return;
-      setTransitioning(true);
+      if (isTransitioning || index === activeSlide) return;
+      setIsTransitioning(true);
       setActiveSlide(index);
-      setTimeout(() => setTransitioning(false), 800);
+      setTimeout(() => setIsTransitioning(false), 1200);
     },
-    [activeSlide, transitioning]
+    [activeSlide, isTransitioning]
   );
 
   const nextSlide = useCallback(() => {
@@ -81,11 +78,20 @@ export default function HeroSection(props: HeroSectionProps) {
   // Auto-play every 6 seconds
   useEffect(() => {
     if (slides.length <= 1) return;
-    const timer = setInterval(nextSlide, 6000);
-    return () => clearInterval(timer);
+    timerRef.current = setInterval(nextSlide, 6000);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
   }, [nextSlide, slides.length]);
 
-  // Staggered entrance animation when slide changes
+  // Reset timer on manual navigation
+  const handleManualNav = (index: number) => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    goToSlide(index);
+    timerRef.current = setInterval(nextSlide, 6000);
+  };
+
+  // Staggered text entrance animation
   useEffect(() => {
     if (!contentRef.current) return;
     const elements = contentRef.current.querySelectorAll<HTMLDivElement>('.hero-animate');
@@ -102,7 +108,7 @@ export default function HeroSection(props: HeroSectionProps) {
           el.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
           el.style.opacity = '1';
           el.style.transform = 'translateY(0)';
-        }, i * 150 + 100);
+        }, i * 150 + 300);
       });
     });
   }, [activeSlide]);
@@ -111,21 +117,40 @@ export default function HeroSection(props: HeroSectionProps) {
 
   return (
     <section className="relative w-full min-h-screen flex flex-col overflow-hidden">
-      {/* Background images */}
-      {slides.map((s, i) => (
-        <div
-          key={i}
-          className="absolute inset-0 transition-opacity duration-[800ms]"
-          style={{
-            opacity: i === activeSlide ? 1 : 0,
-            zIndex: i === activeSlide ? 1 : 0,
-          }}
-        >
-          <img src={s.image} alt="" className="w-full h-full object-cover" />
-          {/* Reduced overlay opacity from /80 to /60 for brighter background */}
-          <div className="absolute inset-0 bg-navy-900/60" />
-        </div>
-      ))}
+      {/* Background images with smooth crossfade + Ken Burns zoom */}
+      {slides.map((s, i) => {
+        const isActive = i === activeSlide;
+        return (
+          <div
+            key={i}
+            className="absolute inset-0"
+            style={{
+              opacity: isActive ? 1 : 0,
+              transform: isActive ? 'scale(1)' : 'scale(1.08)',
+              transition: 'opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 8s cubic-bezier(0.25, 0.1, 0.25, 1)',
+              zIndex: isActive ? 1 : 0,
+            }}
+          >
+            <img
+              src={s.image}
+              alt=""
+              className="w-full h-full object-cover"
+              style={{
+                filter: isActive ? 'brightness(1)' : 'brightness(0.7)',
+                transition: 'filter 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'linear-gradient(to bottom, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.5) 50%, rgba(15, 23, 42, 0.75) 100%)',
+                opacity: isActive ? 1 : 0,
+                transition: 'opacity 1.2s ease',
+              }}
+            />
+          </div>
+        );
+      })}
 
       {/* Decorative blur orbs */}
       <div className="absolute inset-0 overflow-hidden z-[2] pointer-events-none">
@@ -180,14 +205,14 @@ export default function HeroSection(props: HeroSectionProps) {
           <div className="absolute right-6 lg:right-12 top-1/2 -translate-y-1/2 z-[5] hidden lg:flex flex-col gap-3">
             <button
               onClick={prevSlide}
-              className="w-[52px] h-[52px] rounded-full bg-white flex items-center justify-center text-navy-900 hover:bg-accent hover:text-white transition-colors shadow-lg"
+              className="w-[52px] h-[52px] rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-accent hover:text-white transition-all duration-300 shadow-lg border border-white/10"
               aria-label="Previous slide"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={nextSlide}
-              className="w-[52px] h-[52px] rounded-full bg-white flex items-center justify-center text-navy-900 hover:bg-accent hover:text-white transition-colors shadow-lg"
+              className="w-[52px] h-[52px] rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-accent hover:text-white transition-all duration-300 shadow-lg border border-white/10"
               aria-label="Next slide"
             >
               <ChevronRight className="w-5 h-5" />
@@ -219,11 +244,11 @@ export default function HeroSection(props: HeroSectionProps) {
                   {slides.map((_, i) => (
                     <button
                       key={i}
-                      onClick={() => goToSlide(i)}
-                      className={`transition-all duration-300 rounded-full ${
+                      onClick={() => handleManualNav(i)}
+                      className={`transition-all duration-500 rounded-full ${
                         i === activeSlide
                           ? 'bg-accent w-8 h-2'
-                          : 'bg-white/30 w-2 h-2 hover:bg-white/60'
+                          : 'bg-white/20 w-2 h-2 hover:bg-white/50'
                       }`}
                       aria-label={`Go to slide ${i + 1}`}
                     />
@@ -237,7 +262,6 @@ export default function HeroSection(props: HeroSectionProps) {
     </section>
   );
 }
-
 
 
 
@@ -274,7 +298,7 @@ export default function HeroSection(props: HeroSectionProps) {
 //     description: 'Proactive threat detection, penetration testing, application security, and compliance management to keep your business safe',
 //     primaryCta: { label: 'Meet Our Team', to: '/about' },
 //     secondaryCta: { label: 'Get in Touch', to: '/contact' },
-//     image: '/dro',
+//     image: '/droneh.jpg',
 //   },
 // ];
 
@@ -354,7 +378,7 @@ export default function HeroSection(props: HeroSectionProps) {
 
 //   return (
 //     <section className="relative w-full min-h-screen flex flex-col overflow-hidden">
-//       {/* Background images */}
+  
 //       {slides.map((s, i) => (
 //         <div
 //           key={i}
@@ -365,7 +389,8 @@ export default function HeroSection(props: HeroSectionProps) {
 //           }}
 //         >
 //           <img src={s.image} alt="" className="w-full h-full object-cover" />
-//           <div className="absolute inset-0 bg-navy-900/80" />
+//           {/* Reduced overlay opacity from /80 to /60 for brighter background */}
+//           <div className="absolute inset-0 bg-navy-900/60" />
 //         </div>
 //       ))}
 
