@@ -24,8 +24,8 @@ export default function Contact() {
               
               <div className="space-y-6">
                 {[
-                  { icon: MapPin, title: 'Visit Us', lines: ['Digital Shopping Mall', 'Nairobi, Kenya'] },
-                  { icon: Mail, title: 'Email Us', lines: ['mctechnologies26@gmail.com', 'muglocanatechnologieslimited@gmail.com'] },
+                  { icon: MapPin, title: 'Visit Us', lines: ['Upper Hill', 'Nairobi, Kenya'] },
+                  { icon: Mail, title: 'Email Us', lines: ['info@muglocana.co.ke', 'mctechnologies26@gmail.com'] },
                   { icon: Phone, title: 'Call Us', lines: ['+254 714 665 512', '+254 112 496 049'] },
                   { icon: Clock, title: 'Working Hours', lines: ['Mon - Sat: 9:00 - 20:00', 'Sun: Closed'] },
                 ].map(({ icon: Icon, title, lines }) => (

@@ -132,7 +132,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                <span>Digital Shopping Mall, Moi avenue<br />Nairobi, Kenya</span>
+                <span>Taj Towers, Upperhill Road<br />Nairobi, Kenya</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-accent" />
@@ -140,7 +140,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-accent" />
-                <span>mctechnologies26@gmail.com</span>
+                <span>info@muglocana.co.ke</span>
               </li>
             </ul>
           </div>

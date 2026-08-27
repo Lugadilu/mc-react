@@ -10,7 +10,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: '2',
-    name: 'Emmanuel Lugadilu',
+    name: 'Shammah Jalenga',
     role: 'CEO & Co-Founder',
     bio: 'Cybersecurity expert and open-source contributor. End to end software architect with a passion for secure, scalable systems.',
     social: { twitter: '#', linkedin: '#', github: '#' },
