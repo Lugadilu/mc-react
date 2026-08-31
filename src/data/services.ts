@@ -39,7 +39,7 @@ export const services: Service[] = [
     title: 'Infrastructure',
     description: 'Design and implementation of robust, secure, and high-performance hardware, servers,backup solutions and storage.',
     slug: 'infrastructure',
-    iconName: 'Inrastructure',
+    iconName: 'Infrastructure',
     features: ['Servers', 'Backup Solutions', 'Storage', 'Compute', 'Performance Tuning'],
   },
   {

@@ -3,9 +3,9 @@ import type { Testimonial } from '@/types';
 export const testimonials: Testimonial[] = [
   {
     id: '1',
-    name: 'Brian Kerio',
+    name: 'Hope Karanja',
     role: 'CIO',
-    company: 'Millenium EA Limited',
+    company: 'Rubis',
     content: 'Muglocana transformed our entire cloud infrastructure. Their team delivered a robust, scalable solution that reduced our operational costs by 45% while improving system reliability.',
   },
   {
