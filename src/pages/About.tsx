@@ -26,7 +26,7 @@ export default function About() {
                 A Decade of Innovation & Excellence
               </h2>
               <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-                Founded in 2018, Muglocana began with a simple mission: to make enterprise-grade technology accessible to businesses of all sizes. What started as a small team of tech enthusiasts has grown into a global force of over 15 technology experts.
+                Founded in 2018 as MC Laptops, Muglocana began with a simple mission: to make enterprise-grade technology accessible to businesses of all sizes. What started as a small team of tech enthusiasts has grown into a global force of over 15 technology experts.
               </p>
               <p className="mt-4 text-slate-600 dark:text-slate-300">
                 Today, we serve clients across Kenya and beyond, delivering solutions that range from startup MVPs to complex digital transformations. Our commitment to excellence, continuous learning, and client success remains unchanged.

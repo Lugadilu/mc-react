@@ -28,9 +28,13 @@ export function ThemeProvider({
   storageKey = 'ticketing-theme',
   ...props
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
-  );
+  // Start with the default (the page is pre-built without a browser), then load the saved choice.
+  const [theme, setThemeState] = useState<Theme>(defaultTheme);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(storageKey) as Theme | null;
+    if (saved) setThemeState(saved);
+  }, [storageKey]);
 
   useEffect(() => {
     const root = window.document.documentElement;

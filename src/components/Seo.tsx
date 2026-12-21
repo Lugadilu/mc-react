@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 // One place for the site's name and address. Used by every page's <Seo />.
 export const SITE_URL = 'https://www.muglocana.co.ke';
 export const SITE_NAME = 'Muglocana Technologies';
@@ -20,53 +18,33 @@ interface SeoProps {
   noindex?: boolean;
 }
 
-function setMeta(attr: 'name' | 'property', key: string, content: string) {
-  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attr, key);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
-}
-
-function setCanonical(href: string) {
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!link) {
-    link = document.createElement('link');
-    link.rel = 'canonical';
-    document.head.appendChild(link);
-  }
-  link.href = href;
-}
-
 /**
- * Sets the browser tab title, Google description, canonical URL and social-share tags
- * for the current page. Renders nothing on screen.
+ * The page's title, Google description, canonical URL and social-share tags.
+ * React places these in the page's <head>, both in the pre-built HTML and when navigating.
  */
 export default function Seo({ title, description, path, image, type = 'website', noindex = false }: SeoProps) {
-  useEffect(() => {
-    const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
-    const url = `${SITE_URL}${path}`;
-    const imageUrl = !image ? DEFAULT_IMAGE : image.startsWith('http') ? image : `${SITE_URL}${image}`;
+  const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
+  const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+  const imageUrl = !image ? DEFAULT_IMAGE : image.startsWith('http') ? image : `${SITE_URL}${image}`;
 
-    document.title = fullTitle;
-    setMeta('name', 'description', description);
-    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
-    setCanonical(url);
+  return (
+    <>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+      {!noindex && <link rel="canonical" href={url} />}
 
-    setMeta('property', 'og:site_name', SITE_NAME);
-    setMeta('property', 'og:type', type);
-    setMeta('property', 'og:title', fullTitle);
-    setMeta('property', 'og:description', description);
-    setMeta('property', 'og:url', url);
-    setMeta('property', 'og:image', imageUrl);
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:type" content={type} />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={imageUrl} />
 
-    setMeta('name', 'twitter:card', 'summary_large_image');
-    setMeta('name', 'twitter:title', fullTitle);
-    setMeta('name', 'twitter:description', description);
-    setMeta('name', 'twitter:image', imageUrl);
-  }, [title, description, path, image, type, noindex]);
-
-  return null;
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={imageUrl} />
+    </>
+  );
 }
