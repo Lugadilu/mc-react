@@ -35,6 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#0f172a" />
+        <meta name="google-site-verification" content="N9hH2DuWJEj9E3uBblWDgADlLbr7EyOElhXdR1suyo4" />
         <link rel="icon" type="image/png" href="/logo-192.png" />
         <link rel="apple-touch-icon" href="/logo-192.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
