@@ -2,6 +2,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { blogPosts } from '@/data/blog';
+import { responsiveImage, CARD_WIDTHS } from '@/utils/responsiveImage';
 
 // Copy the same image mapping function from BlogCard
 const getImagePath = (postId: string, category: string): string => {
@@ -52,8 +53,13 @@ export default function BlogDetails() {
               {/* Updated: Image Container with actual image */}
               <div className="mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-navy-700 to-navy-800">
                 <img
-                  src={getImagePath(post.id, post.category)}
+                  {...responsiveImage(getImagePath(post.id, post.category), CARD_WIDTHS)}
+                  sizes="(min-width: 1024px) 66vw, 100vw"
                   alt={post.title}
+                  width={1600}
+                  height={1067}
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-auto w-full max-h-[500px] object-cover"
                 />
               </div>
@@ -78,8 +84,13 @@ export default function BlogDetails() {
                         {/* Small thumbnail for related posts */}
                         <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-navy-700">
                           <img
-                            src={getImagePath(p.id, p.category)}
+                            {...responsiveImage(getImagePath(p.id, p.category), CARD_WIDTHS)}
+                            sizes="64px"
                             alt={p.title}
+                            width={64}
+                            height={64}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                         </div>

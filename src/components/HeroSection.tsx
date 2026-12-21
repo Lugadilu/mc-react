@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from './Button';
+import { responsiveImage, HERO_WIDTHS } from '@/utils/responsiveImage';
 
 interface HeroSectionProps {
   title?: string;
@@ -43,7 +44,19 @@ const stats = [
 export default function HeroSection(props: HeroSectionProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  // Only the first slide's image loads up front; slides 2 and 3 load after the page has finished loading
+  const [loadOtherSlides, setLoadOtherSlides] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      setLoadOtherSlides(true);
+      return;
+    }
+    const onLoad = () => setLoadOtherSlides(true);
+    window.addEventListener('load', onLoad, { once: true });
+    return () => window.removeEventListener('load', onLoad);
+  }, []);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const slides = [...defaultSlides];
@@ -131,15 +144,20 @@ export default function HeroSection(props: HeroSectionProps) {
               zIndex: isActive ? 1 : 0,
             }}
           >
+            {(i === 0 || loadOtherSlides) && (
             <img
-              src={s.image}
+              {...responsiveImage(s.image, HERO_WIDTHS)}
+              sizes="100vw"
               alt=""
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              decoding="async"
               className="w-full h-full object-cover"
               style={{
                 filter: isActive ? 'brightness(1)' : 'brightness(0.7)',
                 transition: 'filter 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
               }}
             />
+            )}
             <div
               className="absolute inset-0"
               style={{

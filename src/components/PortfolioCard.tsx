@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import type { PortfolioItem } from '@/types/index';
 import { getPortfolioImagePath } from '@/utils/portfolioImages';
+import { responsiveImage, CARD_WIDTHS } from '@/utils/responsiveImage';
 
 interface PortfolioCardProps {
   item: PortfolioItem;
@@ -31,10 +32,14 @@ export default function PortfolioCard({ item, index = 0 }: PortfolioCardProps) {
         {/* Image Container */}
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
-            src={getPortfolioImagePath(item.id, item.slug)}
+            {...responsiveImage(getPortfolioImagePath(item.id, item.slug), CARD_WIDTHS)}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt={item.title}
+            width={960}
+            height={720}
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-            loading="eager"
+            loading="lazy"
           />
           
           {/* Gradient Overlay on Image */}

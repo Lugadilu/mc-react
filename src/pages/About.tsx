@@ -4,6 +4,7 @@ import SectionHeader from '@/components/SectionHeader';
 import Counter from '@/components/Counter';
 import TeamCard from '@/components/TeamCard';
 import { teamMembers } from '@/data/team';
+import { responsiveImage, PHOTO_WIDTHS } from '@/utils/responsiveImage';
 
 export default function About() {
   return (
@@ -30,14 +31,24 @@ export default function About() {
                 <div className="space-y-4">
                   <div className="h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-navy-700 to-navy-800">
                     <img 
-                      src="/gamingc.jpg" 
+                      {...responsiveImage('/gamingc.jpg', PHOTO_WIDTHS)}
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      loading="lazy"
+                      decoding="async"
+                      width={960}
+                      height={640} 
                       alt="Office workspace" 
                       className="h-full w-full object-cover"
                     />
                   </div>
                   <div className="h-56 overflow-hidden rounded-2xl bg-gradient-to-br from-accent/20 to-accent/5">
                     <img 
-                      src="/firewall.jpg" 
+                      {...responsiveImage('/firewall.jpg', PHOTO_WIDTHS)}
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      loading="lazy"
+                      decoding="async"
+                      width={960}
+                      height={640} 
                       alt="Team meeting" 
                       className="h-full w-full object-cover"
                     />
@@ -46,14 +57,24 @@ export default function About() {
                 <div className="space-y-4 pt-8">
                   <div className="h-56 overflow-hidden rounded-2xl bg-gradient-to-br from-navy-800 to-navy-900">
                     <img 
-                      src="/drone.jpg" 
+                      {...responsiveImage('/drone.jpg', PHOTO_WIDTHS)}
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      loading="lazy"
+                      decoding="async"
+                      width={960}
+                      height={640} 
                       alt="Office collaboration" 
                       className="h-full w-full object-cover"
                     />
                   </div>
                   <div className="h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 to-slate-300 dark:from-navy-700 dark:to-navy-800">
                     <img 
-                      src="/server.jpg" 
+                      {...responsiveImage('/server.jpg', PHOTO_WIDTHS)}
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      loading="lazy"
+                      decoding="async"
+                      width={960}
+                      height={640} 
                       alt="Tech workspace" 
                       className="h-full w-full object-cover"
                     />

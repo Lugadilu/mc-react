@@ -2,6 +2,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Tag } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { portfolioItems } from '@/data/portfolio';
+import { responsiveImage, CARD_WIDTHS } from '@/utils/responsiveImage';
 
 // Add the same image mapping function
 const getImagePath = (id: string, slug: string): string => {
@@ -39,8 +40,12 @@ export default function PortfolioDetails() {
               {/* Main Image - Reduced size with better constraints */}
               <div className="mb-8 overflow-hidden rounded-2xl shadow-lg">
                 <img
-                  src={getImagePath(item.id, item.slug)}
+                  {...responsiveImage(getImagePath(item.id, item.slug), CARD_WIDTHS)}
+                  sizes="(min-width: 1024px) 66vw, 100vw"
                   alt={item.title}
+                  width={1600}
+                  height={1067}
+                  decoding="async"
                   className="h-auto max-h-[400px] w-full object-cover object-center"
                   loading="lazy"
                 />

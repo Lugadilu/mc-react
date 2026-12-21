@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { X, Globe, Mail, Phone, MapPin } from 'lucide-react';
 import Newsletter from './Newsletter';
 
-const logo = '/logoP.png';
+const logo = '/logo-96.webp';
 
 export default function Footer() {
   return (
@@ -16,6 +16,10 @@ export default function Footer() {
               <div className="flex h-12 w-12 items-center justify-center overflow-hidden">
                 <img
                   src={logo}
+                  srcSet="/logo-96.webp 1x, /logo-192.webp 2x"
+                  width={48}
+                  height={52}
+                  loading="lazy"
                   alt="Muglocana Technologies"
                   className="h-full w-full object-contain"
                 />

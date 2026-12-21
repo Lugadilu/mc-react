@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Clock, ArrowRight, User } from 'lucide-react';
 import type { BlogPost } from '@/types/index';
+import { responsiveImage, CARD_WIDTHS } from '@/utils/responsiveImage';
 
 interface BlogCardProps {
   post: BlogPost;
@@ -34,8 +35,12 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
         {/* Featured Image Container */}
         <div className="aspect-video overflow-hidden rounded-2xl bg-gradient-to-br from-navy-700 to-navy-800">
           <img
-            src={getImagePath()}
+            {...responsiveImage(getImagePath(), CARD_WIDTHS)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             alt={post.title}
+            width={960}
+            height={540}
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
@@ -65,8 +70,12 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
       {/* Regular Card Image */}
       <div className="aspect-video overflow-hidden rounded-t-2xl bg-gradient-to-br from-navy-700 to-navy-800">
         <img
-          src={getImagePath()}
+          {...responsiveImage(getImagePath(), CARD_WIDTHS)}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           alt={post.title}
+          width={960}
+          height={540}
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
