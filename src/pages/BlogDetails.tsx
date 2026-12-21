@@ -3,6 +3,7 @@ import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { blogPosts } from '@/data/blog';
 import { responsiveImage, CARD_WIDTHS } from '@/utils/responsiveImage';
+import Seo from '@/components/Seo';
 
 // Copy the same image mapping function from BlogCard
 const getImagePath = (postId: string, category: string): string => {
@@ -30,6 +31,13 @@ export default function BlogDetails() {
 
   return (
     <div>
+      <Seo
+        title={post.title}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        image={responsiveImage(getImagePath(post.id, post.category), CARD_WIDTHS).src}
+        type="article"
+      />
       <PageHeader title={post.title} />
 
       <section className="section-padding bg-white dark:bg-navy-950">

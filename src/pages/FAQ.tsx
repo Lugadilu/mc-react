@@ -2,10 +2,16 @@ import PageHeader from '@/components/PageHeader';
 import SectionHeader from '@/components/SectionHeader';
 import FAQItem from '@/components/FAQItem';
 import { faqItems } from '@/data/faq';
+import Seo from '@/components/Seo';
 
 export default function FAQ() {
   return (
     <div>
+      <Seo
+        title="Frequently Asked Questions"
+        description="Answers to common questions about Muglocana Technologies' IT services, project process, support and pricing."
+        path="/faq"
+      />
       <PageHeader
         title="Frequently Asked Questions"
         subtitle="Find answers to common questions about our services and process."

@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Home, AlertTriangle } from 'lucide-react';
+import Seo from '@/components/Seo';
 
 export default function NotFound() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-navy-950">
+      <Seo
+        title="Page Not Found"
+        description="The page you are looking for does not exist."
+        path="/404"
+        noindex
+      />
       <div className="text-center">
         <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-accent/10">
           <AlertTriangle className="h-12 w-12 text-accent" />

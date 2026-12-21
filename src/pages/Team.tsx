@@ -3,10 +3,16 @@ import SectionHeader from '@/components/SectionHeader';
 import TeamCard from '@/components/TeamCard';
 import { teamMembers } from '@/data/team';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo';
 
 export default function Team() {
   return (
     <div>
+      <Seo
+        title="Our Team"
+        description="Meet the engineers, consultants and security specialists behind Muglocana Technologies in Nairobi, Kenya."
+        path="/team"
+      />
       <PageHeader
         title="Our Team"
         subtitle="Meet the talented experts behind our innovative solutions."

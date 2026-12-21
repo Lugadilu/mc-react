@@ -5,6 +5,7 @@ import { Check, ArrowLeft } from 'lucide-react';
 import { Cloud, Shield, BarChart3, Code2, Lightbulb, Network, Infrastructure, Drone, type IconComponent } from '@/components/icons';
 import PageHeader from '@/components/PageHeader';
 import { services } from '@/data/services';
+import Seo from '@/components/Seo';
 
 const iconMap: Record<string, IconComponent> = {
   Cloud, Shield, BarChart3, Code2, Lightbulb, Network, Infrastructure, Drone,
@@ -20,6 +21,11 @@ export default function ServiceDetail() {
 
   return (
     <div>
+      <Seo
+        title={`${service.title} in Kenya`}
+        description={service.description}
+        path={`/services/${service.slug}`}
+      />
       <PageHeader title={service.title} />
       <section className="section-padding bg-white dark:bg-navy-950">
         <div className="container-custom">

@@ -14,7 +14,7 @@ const defaultSlides = [
   {
     title: 'Enterprise-Grade Hardware & Systems Solutions for East Africa',
     description: 'From high-performance workstations to computers and networking equipment, get the latest technology at competitive prices',
-    primaryCta: { label: 'Discover More', to: '/solutions' },
+    primaryCta: { label: 'Discover More', to: '/services' },
     secondaryCta: { label: 'Contact Us', to: '/contact' },
     image: '/codingh.jpg',
   },

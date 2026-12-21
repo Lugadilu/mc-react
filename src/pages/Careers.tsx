@@ -2,10 +2,16 @@ import { MapPin, Briefcase, Clock, ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionHeader from '@/components/SectionHeader';
 import { jobListings } from '@/data/careers';
+import Seo from '@/components/Seo';
 
 export default function Careers() {
   return (
     <div>
+      <Seo
+        title="Careers"
+        description="Join Muglocana Technologies in Nairobi. See current openings in software development, cybersecurity and IT infrastructure."
+        path="/careers"
+      />
       <PageHeader
         title="Careers"
         subtitle="Join our team of innovators and help shape the future of technology."

@@ -5,6 +5,7 @@ import PageHeader from '@/components/PageHeader';
 import SectionHeader from '@/components/SectionHeader';
 import PortfolioCard from '@/components/PortfolioCard';  // ← Import the CARD, not the page
 import { portfolioItems } from '@/data/portfolio';
+import Seo from '@/components/Seo';
 
 const categories = ['All', ...Array.from(new Set(portfolioItems.map((i) => i.category)))];
 
@@ -17,6 +18,11 @@ export default function Portfolio() {
 
   return (
     <div>
+      <Seo
+        title="Portfolio & Case Studies"
+        description="Case studies of IT infrastructure, security assessments, web platforms and helpdesk systems Muglocana Technologies has delivered for clients in Kenya."
+        path="/portfolio"
+      />
       <PageHeader title="Our Portfolio" subtitle="A showcase of our most impactful technology projects." />
 
       <section className="section-padding bg-slate-50 dark:bg-navy-950">

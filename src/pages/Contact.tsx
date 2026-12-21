@@ -2,10 +2,16 @@ import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionHeader from '@/components/SectionHeader';
 import ContactForm from '@/components/ContactForm';
+import Seo from '@/components/Seo';
 
 export default function Contact() {
   return (
     <div>
+      <Seo
+        title="Contact Us"
+        description="Contact Muglocana Technologies at Taj Towers, Upperhill Road, Nairobi. Call +254 714 665 512 or email info@muglocana.co.ke for IT solutions and support."
+        path="/contact"
+      />
       <PageHeader
         title="Contact Us"
         subtitle="Let's discuss how we can help transform your business."

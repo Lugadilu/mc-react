@@ -6,6 +6,7 @@ import SectionHeader from '@/components/SectionHeader';
 import ServiceCard from '@/components/ServiceCard';
 import CTASection from '@/components/CTASection';
 import { services } from '@/data/services';
+import Seo from '@/components/Seo';
 
 const iconMap: Record<string, IconComponent> = {
   Cloud, Shield, BarChart3, Code2, Lightbulb, Network, Infrastructure, Drone,
@@ -14,6 +15,11 @@ const iconMap: Record<string, IconComponent> = {
 export default function Services() {
   return (
     <div>
+      <Seo
+        title="IT Services in Kenya"
+        description="IT consulting, cybersecurity, software development, network and data centre infrastructure, and drone solutions for businesses in Kenya and East Africa."
+        path="/services"
+      />
       <PageHeader
         title="Our Services"
         subtitle="Comprehensive technology solutions tailored to your business needs."

@@ -5,10 +5,16 @@ import Counter from '@/components/Counter';
 import TeamCard from '@/components/TeamCard';
 import { teamMembers } from '@/data/team';
 import { responsiveImage, PHOTO_WIDTHS } from '@/utils/responsiveImage';
+import Seo from '@/components/Seo';
 
 export default function About() {
   return (
     <div>
+      <Seo
+        title="About Us"
+        description="Learn about Muglocana Technologies, a Nairobi IT company helping businesses across Kenya and East Africa with technology consulting, security and infrastructure."
+        path="/about"
+      />
       <PageHeader title="About Us" subtitle="Building the future of technology, one solution at a time." />
 
       {/* Story */}

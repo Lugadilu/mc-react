@@ -3,6 +3,7 @@ import { ArrowLeft, Calendar, User, Tag } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { portfolioItems } from '@/data/portfolio';
 import { responsiveImage, CARD_WIDTHS } from '@/utils/responsiveImage';
+import Seo from '@/components/Seo';
 
 // Add the same image mapping function
 const getImagePath = (id: string, slug: string): string => {
@@ -24,6 +25,12 @@ export default function PortfolioDetails() {
 
   return (
     <div>
+      <Seo
+        title={item.title}
+        description={item.description}
+        path={`/portfolio/${item.slug}`}
+        image={responsiveImage(getImagePath(item.id, item.slug), CARD_WIDTHS).src}
+      />
       <PageHeader title={item.title} />
 
       <section className="section-padding bg-white dark:bg-navy-950">
